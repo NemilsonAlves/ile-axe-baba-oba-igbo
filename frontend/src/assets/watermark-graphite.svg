@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520">
+  <defs>
+    <filter id="roughen" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" stitchTiles="stitch"/>
+      <feDisplacementMap in="SourceGraphic" scale="1"/>
+    </filter>
+  </defs>
+  <rect width="100%" height="100%" fill="none"/>
+  <g stroke="#2a2a2a" stroke-opacity="0.55" fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#roughen)">
+    <!-- turbante/chefe -->
+    <path d="M310 120c36-18 70-18 106 0" stroke-width="6"/>
+    <path d="M318 134c30-14 60-14 96 0" stroke-width="4"/>
+    <!-- rosto e colares sugeridos -->
+    <path d="M368 146c0 14-4 22-8 30" stroke-width="3"/>
+    <circle cx="360" cy="188" r="6" stroke-width="3"/>
+    <circle cx="352" cy="200" r="5" stroke-width="3"/>
+    <circle cx="368" cy="210" r="5" stroke-width="3"/>
+    <!-- tronco/vestido fluido -->
+    <path d="M260 208c40-30 160-30 200 0" stroke-width="5"/>
+    <path d="M238 236c60-28 184-26 236 6" stroke-width="4"/>
+    <path d="M226 266c70-22 210-18 254 18" stroke-width="4"/>
+    <path d="M218 300c90-18 230-10 270 24" stroke-width="4"/>
+    <!-- braços e postura -->
+    <path d="M300 210c-22 34-38 48-60 56" stroke-width="3"/>
+    <path d="M420 210c18 22 30 34 48 40" stroke-width="3"/>
+    <!-- base do assento -->
+    <path d="M248 356c120 14 212 6 276-8" stroke-width="3"/>
+  </g>
+</svg>

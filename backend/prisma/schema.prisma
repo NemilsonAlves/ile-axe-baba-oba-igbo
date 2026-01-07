@@ -1,0 +1,132 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../node_modules/.prisma/client"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model User {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  name      String
+  password  String
+  role      Role
+  createdAt DateTime @default(now())
+  filhoId   String? @unique
+  filho     FilhoDeSanto? @relation(fields: [filhoId], references: [id])
+}
+
+enum Role {
+  ADMIN
+  OGA
+  SECRETARIA
+  MEMBRO
+}
+
+model FilhoDeSanto {
+  id              String        @id @default(cuid())
+  nomeCompleto    String
+  dataEntrada     DateTime
+  cargo           Cargo
+  status          Status
+  valorMensalidade Decimal      @default(0)
+  historicos      Historico[]
+  mensalidades    Mensalidade[]
+  planejamentos   Planejamento[]
+  user            User?
+}
+
+enum Cargo {
+  ABIA
+  IAO
+  OGA
+  OUTRO
+}
+
+enum Status {
+  ATIVO
+  AFASTADO
+}
+
+model Historico {
+  id          String   @id @default(cuid())
+  tipo        HistoricoTipo
+  descricao   String?
+  valor       Decimal? 
+  data        DateTime @default(now())
+  filhoId     String
+  filho       FilhoDeSanto @relation(fields: [filhoId], references: [id])
+}
+
+enum HistoricoTipo {
+  EBO
+  BUZIOS
+  FEITURA
+  OBRIGACAO
+  ATENDIMENTO
+  NOTA
+}
+
+model Ebo {
+  id            String    @id @default(cuid())
+  totalGasto    Decimal   @default(0)
+  valorRecebido Decimal   @default(0)
+  lucro         Decimal   @default(0)
+  createdAt     DateTime  @default(now())
+  items         EboItem[]
+}
+
+model EboItem {
+  id        String  @id @default(cuid())
+  nome      String
+  quantidade Decimal
+  valor     Decimal
+  eboId     String
+  ebo       Ebo     @relation(fields: [eboId], references: [id])
+}
+
+model Mensalidade {
+  id        String    @id @default(cuid())
+  mesAno    String
+  status    MensalStatus
+  valor     Decimal   @default(0)
+  filhoId   String
+  filho     FilhoDeSanto @relation(fields: [filhoId], references: [id])
+  paidAt    DateTime?
+}
+
+enum MensalStatus {
+  PAGO
+  PENDENTE
+  ATRASADO
+}
+
+model Campanha {
+  id        String   @id @default(cuid())
+  nome      String
+  objetivo  String?
+  valorMeta Decimal
+  inicio    DateTime
+  fim       DateTime?
+  arrecadado Decimal @default(0)
+}
+
+model Planejamento {
+  id        String   @id @default(cuid())
+  titulo    String
+  descricao String?
+  dataPrevista DateTime
+  status    PlanejamentoStatus @default(ABERTO)
+  filhoId   String
+  filho     FilhoDeSanto @relation(fields: [filhoId], references: [id])
+}
+
+enum PlanejamentoStatus {
+  ABERTO
+  CONCLUIDO
+}
